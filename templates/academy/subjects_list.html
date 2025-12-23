@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>المواد الدراسية</title>
+  <style>
+    body{
+      font-family: Arial;
+      background:#f4f6f8;
+      padding:40px;
+    }
+    .box{
+      max-width:600px;
+      margin:auto;
+      background:white;
+      padding:20px;
+      border-radius:12px;
+    }
+    a{
+      display:block;
+      margin:10px 0;
+      padding:12px;
+      background:#e8ecff;
+      text-decoration:none;
+      color:#000;
+      border-radius:8px;
+    }
+    a:hover{
+      background:#cfd8ff;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h2>المواد الدراسية</h2>
+
+  {% for subject in subjects %}
+    <a href="{% url 'subject_detail' subject.id %}">
+  {{ subject.name }}
+</a>
+  {% empty %}
+    <p>ماكو مواد حالياً</p>
+  {% endfor %}
+</div>
+
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ subject.name }}</title>
+  <style>
+    body{font-family:Arial;background:#f4f6f8;padding:40px;}
+    .box{max-width:700px;margin:auto;background:#fff;padding:20px;border-radius:12px;}
+    .item{display:block;margin:10px 0;padding:14px;background:#e8ecff;border-radius:10px;text-decoration:none;color:#000;}
+    .item:hover{background:#cfd8ff;}
+    .small{color:#666;margin-top:8px}
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>المادة: {{ subject.name }}</h2>
+    <h3>الأساتذة</h3>
+
+    {% for teacher in teachers %}
+      <a class="item" href="{% url 'chapters_list' teacher.id %}">
+        {{ teacher.name }}
+      </a>
+    {% empty %}
+      <p class="small">ماكو أساتذة لهذه المادة حالياً</p>
+    {% endfor %}
+
+    <a class="item" href="{% url 'subjects_list' %}">رجوع للمواد</a>
+  </div>
+</body>
+</html>

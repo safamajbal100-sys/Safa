@@ -1,0 +1,127 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registration</title>
+  <style>
+    * { box-sizing: border-box; font-family: Arial, sans-serif; }
+    body{
+      margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+      background:#eef2ff;
+    }
+    .wrapper{
+      width:min(980px, 92vw);
+      height:min(520px, 92vh);
+      background:#fff;
+      border-radius:18px;
+      overflow:hidden;
+      display:grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      box-shadow: 0 10px 30px rgba(0,0,0,.12);
+    }
+    .left{ padding:60px 60px; }
+    .right{
+      background:#6b7cff;
+      color:#fff;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      padding:40px;
+      border-top-left-radius: 120px;
+      border-bottom-left-radius: 120px;
+    }
+    h1{ margin:0 0 30px; font-size:44px; color:#222; }
+    .field{
+      width:100%;
+      background:#f2f5fb;
+      border:1px solid #e4e8f3;
+      padding:14px 14px;
+      border-radius:10px;
+      margin-bottom:14px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .field input{
+      width:100%;
+      border:none;
+      outline:none;
+      background:transparent;
+      font-size:15px;
+    }
+    .btn{
+      width:100%;
+      border:none;
+      padding:14px;
+      border-radius:26px;
+      background:#6b7cff;
+      color:#fff;
+      font-weight:700;
+      cursor:pointer;
+      margin-top:8px;
+    }
+    .error{
+      background:#ffe8e8;
+      color:#9b1c1c;
+      border:1px solid #ffc7c7;
+      padding:10px 12px;
+      border-radius:10px;
+      margin-bottom:14px;
+      font-size:14px;
+    }
+    .right h2{ margin:0; font-size:40px; }
+    .right p{ margin:10px 0 18px; opacity:.9; }
+    .right a{
+      display:inline-block;
+      padding:12px 34px;
+      border:2px solid rgba(255,255,255,.9);
+      color:#fff; text-decoration:none;
+      border-radius:26px;
+      font-weight:700;
+    }
+    @media (max-width: 860px){
+      .wrapper{ grid-template-columns:1fr; height:auto; }
+      .right{ border-radius:0; border-top-left-radius:120px; border-top-right-radius:120px; }
+      .left{ padding:40px 22px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrapper">
+    <div class="left">
+      <h1>Registration</h1>
+
+      {% if messages %}
+        {% for m in messages %}
+          <div class="error">{{ m }}</div>
+        {% endfor %}
+      {% endif %}
+
+      <form method="post" novalidate>
+        {% csrf_token %}
+        <div class="field">
+          <input type="text" name="username" placeholder="Username" required>
+        </div>
+        <div class="field">
+          <input type="email" name="email" placeholder="Email" required>
+        </div>
+        <div class="field">
+          <input type="password" name="password" placeholder="Password" required>
+        </div>
+
+        <button class="btn" type="submit">Register</button>
+      </form>
+    </div>
+
+    <div class="right">
+      <h2>Welcome Back!</h2>
+      <p>Already have an account?</p>
+      <a href="{% url 'accounts:login' %}">Login</a>
+    </div>
+  </div>
+</body>
+</html>

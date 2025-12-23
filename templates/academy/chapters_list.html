@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>الفصول</title>
+  <style>
+    body{font-family:Arial;background:#f4f6f8;padding:40px;}
+    .box{max-width:700px;margin:auto;background:#fff;padding:20px;border-radius:12px;}
+    .item{display:block;margin:10px 0;padding:14px;background:#e8ecff;border-radius:10px;text-decoration:none;color:#000;}
+    .item:hover{background:#cfd8ff;}
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>فصول الأستاذ: {{ teacher.name }}</h2>
+
+    {% for chapter in chapters %}
+      <a class="item" href="{% url 'lessons_list' chapter.id %}">
+        {{ chapter.title }}
+      </a>
+    {% empty %}
+      <p>ماكو فصول حالياً</p>
+    {% endfor %}
+
+    <a class="item" href="{% url 'subject_detail' teacher.subject.id %}">رجوع للأساتذة</a>
+  </div>
+</body>
+</html>
